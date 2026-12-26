@@ -46,11 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <i data-lucide="${todo.completed ? 'check-circle-2' : 'circle'}" 
                        class="${todo.completed ? 'text-success' : ''}"></i>
                 </div>
-                <span class="todo-text">${todo.text}</span>
+                <span class="todo-text"></span>
                 <button class="delete-btn">
                     <i data-lucide="trash-2"></i>
                 </button>
             `;
+
+            // 사용자 입력은 HTML로 해석되지 않도록 textContent로 넣는다 (XSS 방지)
+            li.querySelector('.todo-text').textContent = todo.text;
 
             // Toggle Complete
             li.querySelector('.checkbox-container').addEventListener('click', () => toggleTodo(todo.id));
